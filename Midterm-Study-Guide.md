@@ -20,9 +20,9 @@ A comprehensive collection of LeetCode easy problems with their Rust implementat
 **Problem**: Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.
 
 **Constraints**:
-- 2 ≤ nums.length ≤ 104
-- -109 ≤ nums[i] ≤ 109
-- -109 ≤ target ≤ 109
+- 2 ≤ nums.length ≤ 10^4
+- -10^9 ≤ nums[i] ≤ 10^9
+- -10^9 ≤ target ≤ 10^9
 - Only one valid answer exists
 
 **Examples**:
@@ -62,7 +62,7 @@ pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
 - nums2.length == n
 - 0 ≤ m, n ≤ 200
 - 1 ≤ m + n ≤ 200
-- -109 ≤ nums1[i], nums2[j] ≤ 109
+- -10^9 ≤ nums1[i], nums2[j] ≤ 10^9
 
 **Examples**:
 ```
@@ -133,7 +133,7 @@ pub fn max_profit(prices: Vec<i32>) -> i32 {
 **Problem**: Given an integer `x`, return `true` if `x` is a palindrome.
 
 **Constraints**:
-- -231 ≤ x ≤ 231 - 1
+- -2^31 ≤ x ≤ 2^31 - 1
 
 **Examples**:
 ```
@@ -144,20 +144,25 @@ Output: true
 **Solution**:
 ```rust
 pub fn is_palindrome(x: i32) -> bool {
-    if x < 0 || (x % 10 == 0 && x != 0) {
-        return false;
+        if x == 0 {
+            return true;
+        }
+        if x < 0 || (x % 10 == 0) {
+            return false;
+        }
+
+        let mut x = x;
+        let mut rev_x = 0;
+
+        while x > rev_x {
+            let last_digit = x % 10;
+            rev_x *= 10;
+            rev_x += last_digit;
+            x /= 10;
+        }
+
+        return rev_x == x || rev_x / 10 == x;
     }
-    
-    let mut num = x;
-    let mut reversed = 0;
-    
-    while num > reversed {
-        reversed = reversed * 10 + num % 10;
-        num /= 10;
-    }
-    
-    num == reversed || num == reversed/10
-}
 ```
 
 **Complexity**:
