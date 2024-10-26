@@ -73,17 +73,17 @@ Output: [1,2,2,3,5,6]
 ```rust
 pub fn merge(nums1: &mut Vec<i32>, m: i32, nums2: &mut Vec<i32>, n: i32) {
     let (mut m, mut n) = (m as usize, n as usize);
-    let mut write_idx = m + n;
+    let mut i = m + n;
 
     while n > 0 {
+        i -= 1;
         if m > 0 && nums1[m-1] > nums2[n-1] {
-            nums1[write_idx-1] = nums1[m-1];
             m -= 1;
+            nums1[i] = nums1[m];
         } else {
-            nums1[write_idx-1] = nums2[n-1];
             n -= 1;
+            nums1[i] = nums2[n];
         }
-        write_idx -= 1;
     }
 }
 ```
