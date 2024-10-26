@@ -98,8 +98,8 @@ pub fn merge(nums1: &mut Vec<i32>, m: i32, nums2: &mut Vec<i32>, n: i32) {
 **Problem**: Given an array `prices`, find the maximum profit by buying on one day and selling on a different day in the future.
 
 **Constraints**:
-- 1 ≤ prices.length ≤ 105
-- 0 ≤ prices[i] ≤ 104
+- 1 ≤ prices.length ≤ 10^5
+- 0 ≤ prices[i] ≤ 10^4
 
 **Examples**:
 ```
@@ -110,15 +110,18 @@ Output: 5
 **Solution**:
 ```rust
 pub fn max_profit(prices: Vec<i32>) -> i32 {
-    let mut min_price = i32::MAX;
-    let mut max_profit = 0;
-    
-    for price in prices {
-        min_price = min_price.min(price);
-        max_profit = max_profit.max(price - min_price);
+        use std::cmp;
+        
+        let mut curr_min = i32::MAX;
+        let mut curr_max_profit = 0;
+
+        for i in prices {
+            curr_min = cmp::min(curr_min, i);
+            curr_max_profit = cmp::max(curr_max_profit, i - curr_min);
+        }
+
+        return curr_max_profit;
     }
-    max_profit
-}
 ```
 
 **Complexity**:
