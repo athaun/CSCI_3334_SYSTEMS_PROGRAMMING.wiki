@@ -34,18 +34,19 @@ Output: [0,1]
 **Solution**:
 ```rust
 pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
-    use std::collections::HashMap;
-    let mut seen = HashMap::new();
-    
-    for (i, &num) in nums.iter().enumerate() {
-        let complement = target - num;
-        if let Some(&j) = seen.get(&complement) {
-            return vec![j as i32, i as i32];
+        use std::collections::HashMap;
+        let mut seen = HashMap::new();
+        
+        for (i, &num) in nums.iter().enumerate() {
+            let complement = target - num;
+
+            if seen.contains_key(&complement) {
+                return vec![seen[&complement] as i32, i as i32];
+            }
+            seen.insert(num, i);
         }
-        seen.insert(num, i);
+        return vec![];
     }
-    vec![]
-}
 ```
 
 **Complexity**: 
