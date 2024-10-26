@@ -186,6 +186,30 @@ Output: "apbqcr"
 **Solution**:
 ```rust
 pub fn merge_alternately(word1: String, word2: String) -> String {
+    let mut result = String::new();
+    let chars1: Vec<char> = word1.chars().collect();
+    let chars2: Vec<char> = word2.chars().collect();
+    
+    let mut i = 0;
+    let mut j = 0;
+
+    while i < chars1.len() || j < chars2.len() {
+        if i < chars1.len() {
+            result.push(chars1[i]);
+            i += 1;
+        }
+        if j < chars2.len() {
+            result.push(chars2[j]);
+            j += 1;
+        }
+    }
+
+    result
+}
+```
+or, fancy rust:
+```rust
+pub fn merge_alternately(word1: String, word2: String) -> String {
     let mut result = String::with_capacity(word1.len() + word2.len());
     let (mut iter1, mut iter2) = (word1.chars(), word2.chars());
     
